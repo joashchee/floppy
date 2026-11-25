@@ -8,6 +8,9 @@ against the day the change was made.
 
 ## Unreleased
 
+- **Windows 9x guest scoped** (2026-11-25): `docs/win9x-guest.md`:
+  rust-dos's built-in Windows, no setup files, phases and open questions.
+  Nothing built yet.
 - **Windows 9x research** (2026-11-25): `docs/app-handlers.md` gains a
   "Windows 9x" section: candidate apps and legacy players still
   downloadable. Research only, not read by Floppy.

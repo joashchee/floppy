@@ -45,9 +45,23 @@ lists.
   decides). Fallbacks if it
   fails: 86Box or DOSBox-X with a user-supplied Win9x image (a new
   `cd::SLOTS` entry). Detail: `docs/emulators.md`.
-- [ ] [L] If the spike passes: add the `win9x` guest (fetch script with
-  pinned hashes, launch config, `docs/emulators.md` entry, platform-parity
-  row, handler rows marked Win9x). Blocked on the spike.
+- [x] Decisions made 2026-11-25 (`docs/win9x-guest.md`): the guest is
+  called Windows, macOS packaging is a pinned-commit CI build, it ships
+  experimental, installer and portable folders both in the first release.
+- [ ] [S] Post the upstream Winamp issue (drafted; the maintainer's call).
+- [ ] [XL] Windows guest, macOS packaging: a `rust-dos.yml` CI workflow
+  building a universal app with SDL3 from a pinned commit (as
+  `basilisk.yml`), `fetch-rust-dos.sh`, signing, sources, licences. Detail:
+  `docs/win9x-guest.md`.
+- [ ] [L] Windows guest, core: `GuestOs::Windows`, `windows.rs`, launch config
+  that always turns the network settings off (with a test), CLI, drops.
+- [ ] [M] Windows guest, UI in both themes.
+- [ ] [L] Windows guest, installer flow (run, diff `C:\PROGRAM FILES`, add).
+- [ ] [M] Windows guest, documents auto-open with Winamp 2.95 as the first
+  verified handler.
+- [ ] [L] Windows guest on Linux (SDL3), then [M] Windows, with parity rows.
+- [ ] [M] Win9x handler data, Floppy AI version and Safeguards row, docs.
+- [ ] [XL] Optional: real Win98 image mode (user-supplied VHD slot).
 
 ## Releases and signing
 
