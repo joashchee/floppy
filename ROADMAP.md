@@ -45,14 +45,14 @@ lists.
   decides). Fallbacks if it
   fails: 86Box or DOSBox-X with a user-supplied Win9x image (a new
   `cd::SLOTS` entry). Detail: `docs/emulators.md`.
-- [x] Decisions made 2026-11-25 (`docs/win9x-guest.md`): the guest is
+- [x] Decisions made 2026-11-25 (`docs/windows-guest.md`): the guest is
   called Windows, macOS packaging is a pinned-commit CI build, it ships
   experimental, installer and portable folders both in the first release.
 - [ ] [S] Post the upstream Winamp issue (drafted; the maintainer's call).
 - [ ] [XL] Windows guest, macOS packaging: a `rust-dos.yml` CI workflow
   building a universal app with SDL3 from a pinned commit (as
   `basilisk.yml`), `fetch-rust-dos.sh`, signing, sources, licences. Detail:
-  `docs/win9x-guest.md`.
+  `docs/windows-guest.md`.
 - [ ] [L] Windows guest, core: `GuestOs::Windows`, `windows.rs`, launch config
   that always turns the network settings off (with a test), CLI, drops.
 - [ ] [M] Windows guest, UI in both themes.
