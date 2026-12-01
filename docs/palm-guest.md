@@ -17,7 +17,7 @@ guest also costs the least of any: apps are small, there is no installer.
 | Option | Licence | ROM | Notes |
 |---|---|---|---|
 | **PumpkinOS** (github.com/migueletto/PumpkinOS) | GPL-3.0 (read 2026-12-02), plus bundled parts: see the spike results | None: a reimplementation of Palm OS that also runs 68k apps | Best fit for rules 3 and 9, like AROS (free, open source, so not "guest software"). Pre-1.0. Reports say a `.prc` is installed by copying it into a `vfs/app_install` folder. macOS build, display layer and what it writes outside its folder are unverified. |
-| **CloudpilotEmu** (cloudpilot-emu.github.io) | GPL-3.0 (fine: rule 1's "or later") | User-supplied Palm ROM | Descends from POSE, Palm OS up to 4.1. Web first; no documented command-line `.prc` install. May need its embedded web build. |
+| **CloudpilotEmu** (cloudpilot-emu.github.io) | GPL-3.0-or-later (read 2026-12-02) | User-supplied Palm ROM | Web app first, but it also builds natively for macOS and Linux with an SDL window: `cloudpilot-emu` (OS 1-4, from POSE) and `cp-uarm` (OS 5, Tungsten E2/E3, rePalm). See the CloudpilotEmu results. |
 | **POSE** | GPL-2.0 | User-supplied | No maintained macOS build; Palm OS 4 and earlier only. |
 | **Mu** | CC BY-NC | User-supplied | **Not used:** non-commercial terms don't sit with rule 1. |
 
@@ -52,6 +52,44 @@ CloudpilotEmu there would be one per ROM, with legal sources in
   builds write `pumpkin.log`. Floppy can script the folder.
 - **Not checked:** whether it runs (no display, no Linux here), what it
   writes outside its folder, network use, and 68k app quality.
+
+## CloudpilotEmu results (2026-12-02, commit e798160 of 2026-11-30, read and build only)
+
+- **Licence:** GPL-3.0-or-later (README, source headers "any later
+  version"), so it is compatible with Floppy as a separate executable and
+  even if combined. The Palm SDK question that hit PumpkinOS does not
+  show up: no PalmSource notice in `src/` headers or `.cpp` files
+  (searched). Its credits list Mu (SDCTL code), zip, NanoPB, argparse,
+  FatFs and dosfstools; each licence still needs checking for
+  `scripts/third-party-licenses.py` if bundled. The `src/skins` artwork
+  is not used by the native build.
+- **Native app exists:** `make bin` builds `cloudpilot-emu` (Dragonball,
+  OS 1-4) and `cp-uarm` (OS 5), "for developers": an SDL window with no
+  skin or audio, driven by a readline CLI. A session image or a ROM is
+  the command-line argument; `--help` lists the options (not read yet).
+  The CLI has `install <file> [file...]` ("Install databases"), which
+  answers success, "device requires reset", out of memory and the like.
+  So a launch can be scripted: ROM, install the `.prc`, run.
+- **Build on macOS (this Mac, arm64):** everything compiled except two
+  files that need **SDL2_image**, not installed here (and not installable
+  in this sandbox). macOS's own readline (libedit) fails on `rl_done` and
+  friends, so it needs Homebrew's GNU readline: add its include and `-L`
+  to `Makefile.local` (done in the scratch copy, which then got past
+  that). Submodule: `network-backend`. Expect a universal build to need
+  both libraries built from source for a release (SDL2 is already
+  bundled by Basilisk's build).
+- **ROMs:** user-supplied, as with the Mac and Amiga guests. Palm ROMs
+  are not free; the README points at PalmDB's collection and
+  CloudpilotEmu's own site, which offers a rePalm paravirtualized ROM
+  (Dmitry Grinberg's; its licence is not read yet, so whether it could
+  count as free is open). A new `cd::SLOTS` entry, recognised by content
+  (ROM header and size), with sources in `docs/legal-setupfiles.md`.
+- **Limits it states:** OS 5 keyboard, clipboard and network are
+  unavailable; Palm OS 5 apps need a fast host; some installs can crash
+  the emulator while the launcher menu is open.
+- **Not checked:** an actual run (no display, no ROM), the CLI options,
+  what it writes outside a given folder, network use when `proxy` is off
+  (it is opt-in in the README), and the rePalm ROM's licence.
 
 ## Design (if the spike passes)
 

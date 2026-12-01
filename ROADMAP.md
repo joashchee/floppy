@@ -88,8 +88,15 @@ Scope and candidates: `docs/palm-guest.md` (2026-12-02, nothing built).
 - [ ] [L] Palm guest on Linux, then [M] Windows, with parity rows.
 - [ ] [M] Palm handler data (`docs/app-handlers.md`, `HANDLERS`), Floppy
   AI version.
-- [ ] [XL] Fallback if the spike fails: CloudpilotEmu with a
-  user-supplied ROM slot in `cd::SLOTS` (Palm OS up to 4.1).
+- [ ] [M] Spike CloudpilotEmu (`docs/palm-guest.md`, "CloudpilotEmu
+  results"): GPL-3.0-or-later, native `cloudpilot-emu`/`cp-uarm` with an
+  `install` command, no SDK-header problem; builds on macOS except for
+  SDL2_image missing here. Left: `brew install sdl2_image` and finish the
+  build, read `--help`, run it with a ROM (needs one from the maintainer)
+  and a display, check what it writes outside its folder, and read the
+  rePalm ROM's licence (if free, it could be offered like AROS).
+- [ ] [XL] If PumpkinOS is dropped: the CloudpilotEmu guest, with a
+  user-supplied ROM slot in `cd::SLOTS` (Palm OS up to 5).
 
 ## Releases and signing
 
