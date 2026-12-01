@@ -63,6 +63,28 @@ lists.
 - [ ] [M] Win9x handler data, Floppy AI version and Safeguards row, docs.
 - [ ] [XL] Optional: real Win98 image mode (user-supplied VHD slot).
 
+## Palm OS guest (new)
+
+Scope and candidates: `docs/palm-guest.md` (2026-12-02, nothing built).
+
+- [ ] [M] Spike PumpkinOS (free, open source reimplementation of Palm
+  OS, needs no ROM): read its `LICENSE`, build it on the Mac, install a
+  `.prc` without a person clicking, check it runs offline and what it
+  writes outside its own folder. Blocked on nothing; a display is
+  needed to see it run. Decides every item below.
+- [ ] [L] Palm guest, core: `GuestOs::Palm`, `palm.rs` (header sanity
+  check, no magic number), `library/palm/`, Documents sorted by creator
+  ID, CLI `--os palm`, `drops.rs`, Safeguards row and a malformed-header
+  test.
+- [ ] [M] Palm guest, UI in both themes.
+- [ ] [XL] Palm guest, macOS packaging: CI build from a pinned commit,
+  signing, source and licences (after the spike).
+- [ ] [L] Palm guest on Linux, then [M] Windows, with parity rows.
+- [ ] [M] Palm handler data (`docs/app-handlers.md`, `HANDLERS`), Floppy
+  AI version.
+- [ ] [XL] Fallback if the spike fails: CloudpilotEmu with a
+  user-supplied ROM slot in `cd::SLOTS` (Palm OS up to 4.1).
+
 ## Releases and signing
 
 - [ ] [M] First signed and notarized run of `scripts/sign-macos.sh` with a
