@@ -67,11 +67,17 @@ lists.
 
 Scope and candidates: `docs/palm-guest.md` (2026-12-02, nothing built).
 
-- [ ] [M] Spike PumpkinOS (free, open source reimplementation of Palm
-  OS, needs no ROM): read its `LICENSE`, build it on the Mac, install a
-  `.prc` without a person clicking, check it runs offline and what it
-  writes outside its own folder. Blocked on nothing; a display is
-  needed to see it run. Decides every item below.
+- [ ] [M] Spike PumpkinOS, rest of it. Read and built 2026-12-02
+  (`docs/palm-guest.md`, "Spike results"): GPL-3.0, no ROM needed, `.prc`
+  install by folder or drop. Found two blockers: (1) the repo carries
+  PalmSource SDK headers whose licence forbids redistribution, and every
+  release must ship the emulator's source, so ask the author or find a
+  build that leaves them out (the maintainer's call); (2) no macOS
+  target, a port is needed. Left: run it on a Linux machine with a
+  display, check what it writes outside its folder and any network use.
+- [ ] [S] Decide on the SDK-header question (above): contact upstream,
+  or drop PumpkinOS for the CloudpilotEmu fallback. Blocks the Palm items
+  below.
 - [ ] [L] Palm guest, core: `GuestOs::Palm`, `palm.rs` (header sanity
   check, no magic number), `library/palm/`, Documents sorted by creator
   ID, CLI `--os palm`, `drops.rs`, Safeguards row and a malformed-header

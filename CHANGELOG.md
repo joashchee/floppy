@@ -11,6 +11,9 @@ against the day the change was made.
 - **Palm OS guest scoped** (2026-12-02): `docs/palm-guest.md`: emulator
   candidates and licences (PumpkinOS first, CloudpilotEmu as fallback),
   design, phases; `ROADMAP.md` gains a Palm OS section. Nothing built.
+- **PumpkinOS spike, first half** (2026-12-02): licence read (GPL-3.0, but
+  it carries PalmSource SDK headers that forbid redistribution), no macOS
+  target (build fails at `sys/vfs.h`). Findings in `docs/palm-guest.md`.
 - **Windows 9x guest scoped** (2026-11-25): `docs/windows-guest.md`:
   rust-dos's built-in Windows, no setup files, phases and open questions.
   Nothing built yet.
