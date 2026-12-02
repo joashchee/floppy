@@ -16,7 +16,7 @@ against the day the change was made.
   target (build fails at `sys/vfs.h`). Findings in `docs/palm-guest.md`.
 - **CloudpilotEmu spike, first half** (2026-12-02): GPL-3.0-or-later,
   a native build with an `install` command, no SDK-header problem;
-  compiles on macOS up to a missing SDL2_image. Findings in
+  builds on macOS, scriptable with `--script`. Findings in
   `docs/palm-guest.md`.
 - **Windows 9x guest scoped** (2026-11-25): `docs/windows-guest.md`:
   rust-dos's built-in Windows, no setup files, phases and open questions.

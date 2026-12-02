@@ -70,9 +70,12 @@ CloudpilotEmu there would be one per ROM, with legal sources in
   The CLI has `install <file> [file...]` ("Install databases"), which
   answers success, "device requires reset", out of memory and the like.
   So a launch can be scripted: ROM, install the `.prc`, run.
-- **Build on macOS (this Mac, arm64):** everything compiled except two
-  files that need **SDL2_image**, not installed here (and not installable
-  in this sandbox). macOS's own readline (libedit) fails on `rl_done` and
+- **Built on macOS (this Mac, arm64, after the maintainer ran `brew
+  install sdl2_image`):** both binaries link, 4.7 MB and 3.5 MB, against
+  SDL2, SDL2_image, GNU readline and libcurl (Homebrew paths, so a release
+  build bundles or statically builds them; SDL2_image needs PNG only, not
+  Homebrew's jpeg-xl/openexr stack). Before that, two files failed on the
+  missing **SDL2_image**. macOS's own readline (libedit) fails on `rl_done` and
   friends, so it needs Homebrew's GNU readline: add its include and `-L`
   to `Makefile.local` (done in the scratch copy, which then got past
   that). Submodule: `network-backend`. Expect a universal build to need
@@ -87,9 +90,19 @@ CloudpilotEmu there would be one per ROM, with legal sources in
 - **Limits it states:** OS 5 keyboard, clipboard and network are
   unavailable; Palm OS 5 apps need a fast host; some installs can crash
   the emulator while the launcher menu is open.
-- **Not checked:** an actual run (no display, no ROM), the CLI options,
-  what it writes outside a given folder, network use when `proxy` is off
-  (it is opt-in in the README), and the rePalm ROM's licence.
+- **Command line (read from `--help`, 2026-12-02):** `cloudpilot-emu
+  [-d device-id] [--net-native | --net-proxy URI] [--mount card.img]
+  [--script file] [--small-window] <image or ROM>`; `cp-uarm [--nand f]
+  [--sd f] [--ram-size 16|32] [--no-sound] [--display WxH] [--script f]
+  <NOR ROM or session>`. Networking is off unless asked. `--script` runs
+  CLI commands at startup: `install`, `launch`, `reset-soft/hard`,
+  `mount`, `save-image`, so a launch config is a ROM plus a script file
+  (rule: per-launch files under `library/run/palm/`). Readline history is
+  kept in memory only (no file written).
+- **Not checked:** an actual run (no display, no ROM): how `launch` names
+  an app, how the emulator quits and whether it can exit when the script
+  ends, what it writes outside a given folder, and the rePalm ROM's
+  licence.
 
 ## Design (if the spike passes)
 
