@@ -65,7 +65,10 @@ lists.
 
 ## Palm OS guest (new)
 
-Scope and candidates: `docs/palm-guest.md` (2026-12-02, nothing built).
+**Parked 2026-12-02 by the maintainer.** Scope and candidates:
+`docs/palm-guest.md` (nothing built). Picks up at a CloudpilotEmu run,
+which needs a Palm ROM and a display, and the SDK-header decision for
+PumpkinOS.
 
 - [ ] [M] Spike PumpkinOS, rest of it. Read and built 2026-12-02
   (`docs/palm-guest.md`, "Spike results"): GPL-3.0, no ROM needed, `.prc`
