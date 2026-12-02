@@ -102,7 +102,17 @@ CloudpilotEmu there would be one per ROM, with legal sources in
 - **Not checked:** an actual run (no display, no ROM): how `launch` names
   an app, how the emulator quits and whether it can exit when the script
   ends, what it writes outside a given folder, and the rePalm ROM's
-  licence.
+  licence (see next point).
+- **rePalm ROM licence (searched and read 2026-12-02): not free as far as
+  anyone can show.** CloudpilotEmu's page and the author's rePalm page
+  (dmitry.gr) state no licence or redistribution terms for the
+  paravirtualized ROM. rePalm's own write-up works with Palm OS 5 system
+  files (PACE.prc, Boot.prc from device ROMs), so the ROM very likely
+  contains PalmSource/ACCESS code. A third-party repo carrying rePalm says
+  no licence is granted unless the author grants it. Under rule 3, treat
+  it as a user-supplied ROM, never bundled or offered like AROS, unless
+  the author says otherwise in writing. Source LICENSE files in the
+  rePalm release were not read.
 
 ## Design (if the spike passes)
 
