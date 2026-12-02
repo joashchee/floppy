@@ -8,6 +8,10 @@ against the day the change was made.
 
 ## Unreleased
 
+## 0.6.2 (2026-12-02)
+
+A checkpoint: documentation and roadmap only, no app changes.
+
 - **Palm OS guest scoped** (2026-12-02): `docs/palm-guest.md`: emulator
   candidates and licences (PumpkinOS first, CloudpilotEmu as fallback),
   design, phases; `ROADMAP.md` gains a Palm OS section. Nothing built.
