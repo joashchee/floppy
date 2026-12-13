@@ -8,6 +8,9 @@ against the day the change was made.
 
 ## Unreleased
 
+- **Roadmap** (2026-12-13): a Shared UI item, adopting the family's shared
+  UI kit, blocked on the maintainer's grant.
+
 ## 0.6.2 (2026-12-02)
 
 A checkpoint: documentation and roadmap only, no app changes.

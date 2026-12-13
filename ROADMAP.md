@@ -134,3 +134,14 @@ PumpkinOS.
   single-instance forwarding.
 - [ ] [S] Check the Windows beta on a real Windows desktop (CI only builds
   and unit-tests it).
+
+## Shared UI
+
+- [ ] [M] Adopt the ansiapps family's shared UI kit: committed copies of its
+  `errors`, `progress`, `startup` and `theme` modules (`theme` brings
+  `glyphs`) in place of Floppy's own, the ANSIapps Mono font in place of
+  the IBM VGA files and their credit, and `docs/ansiapps-theme.md` and
+  `docs/ansiapps-color-contrast.md` cut down to where Floppy's theme
+  differs (phosphor green `--accent`, its own classes). Floppy is public,
+  so it keeps copies, never pointers to the kit. Blocked on the
+  maintainer granting Floppy the kit's MIT copies.
