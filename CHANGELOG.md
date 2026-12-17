@@ -10,6 +10,8 @@ against the day the change was made.
 
 - **Roadmap** (2026-12-13): a Shared UI item, adopting the family's shared
   UI kit, blocked on the maintainer's grant.
+- **Roadmap** (2026-12-17): hub refresh. The shared UI kit grant is still
+  missing from the packages repo's `grants.toml`; no other item moved.
 
 ## 0.6.2 (2026-12-02)
 

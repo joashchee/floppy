@@ -144,4 +144,6 @@ PumpkinOS.
   `docs/ansiapps-color-contrast.md` cut down to where Floppy's theme
   differs (phosphor green `--accent`, its own classes). Floppy is public,
   so it keeps copies, never pointers to the kit. Blocked on the
-  maintainer granting Floppy the kit's MIT copies.
+  maintainer granting Floppy the kit's MIT copies (checked 2026-12-17: no
+  Floppy entry in the packages repo's `grants.toml` yet; once granted, run
+  its `tools/sync.mjs` and follow the kit's `ADOPTING.md`).
