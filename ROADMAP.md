@@ -11,9 +11,17 @@ lists.
 
 - [ ] [M] Spike rust-dos (https://github.com/dividebysandwich/rust-dos,
   GPL-2.0, built-in Windows 3.1/95/98 via `--win32`) as the emulator for
-  Win9x-only handlers. Blocked on a real Win9x-only test program (an
-  `.exe` or installer folder the maintainer owns) run with
-  `rust-dos -d <folder> --win32` on a Mac with a display. Spike of
+  Win9x-only handlers. Winamp 2.95 ran (below); what is left needs more
+  Win9x programs the maintainer owns and a Mac with a display.
+  **Upstream is at v1.11.0** (2026-12-22; read in its source and release
+  notes 2026-12-28, not run): `GetPrivateProfileStructA` is still missing
+  (only the `W` form is there, as a stub), so Winamp's plugins would still
+  fail; the ActiveMovie control is still not registered (upstream #4546),
+  so Media Player 6.4 would still quit; `RICHED20.DLL` now comes with its
+  Windows 98; `run_lock=off` or a folder settles the run-lock problem
+  below without redirecting `HOME`; the `win32*` settings are now
+  `builtin_windows` and `windows_*` (old names still read); macOS builds
+  still need Homebrew's SDL3. Do the rest of the spike on it. Spike of
   2026-11-25 (v1.9.3, macOS arm64, headless) found DOS batch runs, and
   `--no-config`, `-d`, `--log` and `--exit-with-parent` suit Floppy, but:
   the binary links Homebrew's SDL3 (bundle SDL3 or build our own), macOS
@@ -49,6 +57,8 @@ lists.
   called Windows, macOS packaging is a pinned-commit CI build, it ships
   experimental, installer and portable folders both in the first release.
 - [ ] [S] Post the upstream Winamp issue (drafted; the maintainer's call).
+  Still worth posting: v1.11.0 has the same gap, and a search of upstream's
+  issues for it found none (2026-12-28). Name v1.11.0 in it after a rerun.
 - [ ] [XL] Windows guest, macOS packaging: a `rust-dos.yml` CI workflow
   building a universal app with SDL3 from a pinned commit (as
   `basilisk.yml`), `fetch-rust-dos.sh`, signing, sources, licences. Detail:
@@ -103,10 +113,23 @@ PumpkinOS.
 
 ## Releases and signing
 
-- [ ] [M] First signed and notarized run of `scripts/sign-macos.sh` with a
-  real Developer ID: check notarization accepts it, and DOSBox, FS-UAE and
-  Basilisk II launch under the hardened runtime on Apple Silicon and Intel
-  (Basilisk II's entitlements are a guess). Needs the maintainer's Mac.
+- [x] First signed and notarized run of `scripts/sign-macos.sh` with a real
+  Developer ID: Floppy 0.6.1, published as `Floppy_0.6.1_universal.app.zip`.
+  The installed copy carries a stapled ticket, and it and all three
+  emulators have the hardened runtime (read 2026-12-28).
+- [ ] [S] Check that DOSBox, FS-UAE and Basilisk II launch from the signed
+  0.6.1 under the hardened runtime, on Apple Silicon and Intel (Basilisk
+  II's entitlements are a guess); no result is recorded. Needs the
+  maintainer, a Mac ROM for Basilisk II, and an Intel Mac for that half.
+- [ ] [S] Release builds in their own folder: `build-release.sh`,
+  `sign-macos.sh`, `publish-release.sh` and `fetch-sources.sh` look in
+  `src-tauri/target/`, but a Cargo `target-dir` setting (the maintainer's
+  Mac has one since 2026-12-09) sends the build elsewhere, so the next Mac
+  release would not find its app, and the `$HOME` leak check would pass on
+  a folder that isn't there. Set `CARGO_TARGET_DIR` to a gitignored
+  `target-release/`, clear its old bundle first, check the built app's
+  version, and fail when the binary is missing; keep CI's paths working.
+  **Do this before the next release.**
 - [ ] [M] Windows installer signing (Authenticode) to stop SmartScreen's
   warning. Blocked on a certificate.
 
@@ -144,6 +167,6 @@ PumpkinOS.
   `docs/ansiapps-color-contrast.md` cut down to where Floppy's theme
   differs (phosphor green `--accent`, its own classes). Floppy is public,
   so it keeps copies, never pointers to the kit. Blocked on the
-  maintainer granting Floppy the kit's MIT copies (checked 2026-12-17: no
-  Floppy entry in the packages repo's `grants.toml` yet; once granted, run
+  maintainer granting Floppy the kit's MIT copies (checked 2026-12-28: still
+  no Floppy entry in the packages repo's `grants.toml`; once granted, run
   its `tools/sync.mjs` and follow the kit's `ADOPTING.md`).

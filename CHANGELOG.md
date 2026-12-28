@@ -12,6 +12,11 @@ against the day the change was made.
   UI kit, blocked on the maintainer's grant.
 - **Roadmap** (2026-12-17): hub refresh. The shared UI kit grant is still
   missing from the packages repo's `grants.toml`; no other item moved.
+- **Roadmap** (2026-12-28): stale items refreshed. Mac signing and
+  notarization is done (0.6.1), leaving a launch check of the emulators;
+  rust-dos is at v1.11.0 with the Winamp gap still there
+  (`docs/windows-guest.md`); new item: release scripts look in the wrong
+  folder when Cargo's `target-dir` is set.
 
 ## 0.6.2 (2026-12-02)
 

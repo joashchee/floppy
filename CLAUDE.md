@@ -616,8 +616,8 @@ gitignored `CLAUDE.local.md`, never in committed files.
   offline. `FLOPPY_SIGN_IDENTITY=-` signs
   ad hoc without the runtime, to test the script without an Apple
   account (checked 2026-09-29: `codesign --verify --deep --strict`
-  passes and all three emulators start). Not yet run with a real
-  Developer ID. `hdiutil` doesn't work in the sandbox.
+  passes and all three emulators start). First run with the real
+  Developer ID: 0.6.1, notarized and stapled. `hdiutil` doesn't work in the sandbox.
 - **Windows and Linux builds: GitHub Actions**,
   `.github/workflows/windows.yml` (tests, then the NSIS installer and
   MSI by `build-windows.ps1`) and `linux.yml` (tests, then the `.deb` and
@@ -769,9 +769,8 @@ gitignored `CLAUDE.local.md`, never in committed files.
 - Single-instance handling: a second `floppy import …` while Floppy is
   running currently opens a second window.
 - Per-app DOSBox settings (cycles, machine type, sound).
-- Code signing: `scripts/sign-macos.sh` is built (above) but has never
-  run with a real Developer ID, so the first signed build must be
-  checked: that notarization accepts it, and that DOSBox, FS-UAE and
+- Code signing: 0.6.1 is signed and notarized (above). Still to check:
+  that DOSBox, FS-UAE and
   Basilisk II all launch from the signed app under the hardened runtime
   (Basilisk II's entitlements are a guess, since upstream's is ad hoc),
   on Apple Silicon and on Intel. Windows installers are unsigned

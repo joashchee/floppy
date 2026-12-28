@@ -36,6 +36,22 @@ must be labelled experimental and its handlers verified one by one.
 A targeted source audit found no malicious code or telemetry (see the
 roadmap); the emulation core and `unsafe` blocks are unaudited.
 
+**Since the spike: v1.11.0** (2026-12-22; its source and release notes read
+2026-12-28, not run, and the audit above not repeated):
+
+- Still missing: `GetPrivateProfileStructA` (the `W` form is a stub) and the
+  ActiveMovie control (upstream #4546). `RICHED20.DLL` now comes with its
+  Windows 98 and 98 SE.
+- Settings renamed: `win32` is `builtin_windows` (default `auto`),
+  `win32_version` is `windows_version`, `win32_desktop` is
+  `windows_resolution`. Old names still work, but rust-dos rewrites a
+  writable config with the new ones, so Floppy should write the new names.
+- `run_lock` (`on`, `off` or a folder) may replace the `HOME` redirect
+  below. `version_check=never` is what upstream documents for copies
+  shipped with a program; `almanac_auto` is still off by default.
+- Windows 98 now starts at 800x600 unless `windows_resolution` is set.
+- macOS builds still link Homebrew's SDL3, so the CI build stands.
+
 ## Design
 
 ### The guest
