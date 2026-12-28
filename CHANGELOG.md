@@ -17,6 +17,12 @@ against the day the change was made.
   rust-dos is at v1.11.0 with the Winamp gap still there
   (`docs/windows-guest.md`); new item: release scripts look in the wrong
   folder when Cargo's `target-dir` is set.
+- **Release builds** (2026-12-28): `build-release.sh` builds into its own
+  `target-release/` folder, so a Cargo `target-dir` setting can't send the
+  build where the signing and publishing scripts don't look. It clears the
+  last build's bundles first, and fails when the binary or app is missing
+  or has the wrong version (before, the path check passed on a build that
+  wasn't there).
 
 ## 0.6.2 (2026-12-02)
 

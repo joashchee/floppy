@@ -25,7 +25,7 @@
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-APP=${1:-"$ROOT/src-tauri/target/universal-apple-darwin/release/bundle/macos/Floppy.app"}
+APP=${1:-"$ROOT/target-release/universal-apple-darwin/release/bundle/macos/Floppy.app"}
 IDENTITY=${FLOPPY_SIGN_IDENTITY:-}
 PROFILE=${FLOPPY_NOTARY_PROFILE:-scorelessmusic}
 ENTS="$ROOT/src-tauri/macos"

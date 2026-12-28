@@ -121,15 +121,16 @@ PumpkinOS.
   0.6.1 under the hardened runtime, on Apple Silicon and Intel (Basilisk
   II's entitlements are a guess); no result is recorded. Needs the
   maintainer, a Mac ROM for Basilisk II, and an Intel Mac for that half.
-- [ ] [S] Release builds in their own folder: `build-release.sh`,
-  `sign-macos.sh`, `publish-release.sh` and `fetch-sources.sh` look in
-  `src-tauri/target/`, but a Cargo `target-dir` setting (the maintainer's
-  Mac has one since 2026-12-09) sends the build elsewhere, so the next Mac
-  release would not find its app, and the `$HOME` leak check would pass on
-  a folder that isn't there. Set `CARGO_TARGET_DIR` to a gitignored
-  `target-release/`, clear its old bundle first, check the built app's
-  version, and fail when the binary is missing; keep CI's paths working.
-  **Do this before the next release.**
+- [x] Release builds in their own folder (2026-12-28): `build-release.sh`
+  builds into the gitignored `target-release/`, whatever Cargo's
+  `target-dir` setting says, and stops on a missing, leftover or
+  wrong-version app; the signing, publishing and sources scripts look there
+  too. CI keeps `src-tauri/target`. Not yet run with the Developer ID: the
+  next Mac release does.
+- [ ] [S] The same for `build-windows.ps1`, which still looks in
+  `src-tauri/target`: only matters on a Windows machine with a Cargo
+  `target-dir` setting. Goes with the next Windows change, since pushing
+  it runs the Windows build, which publishes.
 - [ ] [M] Windows installer signing (Authenticode) to stop SmartScreen's
   warning. Blocked on a certificate.
 

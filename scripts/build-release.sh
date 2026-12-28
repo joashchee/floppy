@@ -38,14 +38,30 @@
 # for trying the build only, never for a release, as Gatekeeper blocks it
 # on any other Mac. No Apple credential is ever in the repo or the
 # environment.
+#
+# Release builds go to target-release/ at the top of the repository, never
+# wherever Cargo's own settings send a build: a `target-dir` in
+# ~/.cargo/config.toml would put it out of this script's sight, in a folder
+# other projects share. CI keeps src-tauri/target, where its cache and its
+# upload steps look. The last build's bundles are deleted first, so an old
+# app can never pass for the new one.
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 
-TARGET="$ROOT/src-tauri/target/release"
+if [ -n "${CI:-}" ]; then
+  CARGO_TARGET_DIR="$ROOT/src-tauri/target"
+else
+  CARGO_TARGET_DIR="$ROOT/target-release"
+fi
+export CARGO_TARGET_DIR
+VERSION=$(sed -n 's/^  "version": "\(.*\)",*$/\1/p' "$ROOT/src-tauri/tauri.conf.json")
+[ -n "$VERSION" ] || { echo "No version in src-tauri/tauri.conf.json." >&2; exit 1; }
+
+TARGET="$CARGO_TARGET_DIR/release"
 if [ "$(uname -s)" = Darwin ]; then
-  TARGET="$ROOT/src-tauri/target/universal-apple-darwin/release"
+  TARGET="$CARGO_TARGET_DIR/universal-apple-darwin/release"
   PROFILE=${FLOPPY_NOTARY_PROFILE:-scorelessmusic}
   # The signing identity and notarytool profile, checked before the long
   # build.
@@ -85,7 +101,10 @@ fi
 # (src-tauri/resources/licenses/), fresh for this platform's dependencies.
 python3 "$ROOT/scripts/third-party-licenses.py"
 
+rm -rf "$TARGET/bundle"
+rm -f "$TARGET/floppy"
 npm run tauri build -- "$@"
+[ -f "$TARGET/floppy" ] || { echo "The build made no $TARGET/floppy." >&2; exit 1; }
 
 # The DMG and Linux packages are compressed, but they're made from the
 # bundle folders checked here (the .app; the .deb's, .rpm's and AppImage's
@@ -113,6 +132,10 @@ echo "Checked: no $HOME paths in the release build."
 # release.
 if [ "$(uname -s)" = Darwin ]; then
   APP="$TARGET/bundle/macos/Floppy.app"
+  [ -d "$APP" ] || { echo "The build made no $APP." >&2; exit 1; }
+  BUILT=$(defaults read "$APP/Contents/Info" CFBundleShortVersionString)
+  [ "$BUILT" = "$VERSION" ] ||
+    { echo "$APP is version $BUILT, not $VERSION." >&2; exit 1; }
   "$ROOT/scripts/sign-macos.sh" "$APP"
   ARCHS=$(lipo -archs "$APP/Contents/MacOS/floppy" 2>/dev/null)
   case "$ARCHS" in
@@ -125,7 +148,6 @@ if [ "$(uname -s)" = Darwin ]; then
     echo "Checked: Gatekeeper accepts it (notarized Developer ID)."
     # The download (scripts/publish-release.sh): ditto keeps the
     # signature, the stapled ticket, symlinks and extended attributes.
-    VERSION=$(defaults read "$APP/Contents/Info" CFBundleShortVersionString)
     ZIP="$TARGET/bundle/macos/Floppy_${VERSION}_universal.app.zip"
     rm -f "$ZIP"
     ditto -c -k --keepParent "$APP" "$ZIP"

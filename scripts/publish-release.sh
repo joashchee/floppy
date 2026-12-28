@@ -59,7 +59,7 @@ else
   git merge-base --is-ancestor "$sha" origin/main ||
     { echo "Push this commit to main first: the release is made at it." >&2; exit 1; }
   if [[ ${#files[@]} -eq 0 ]]; then
-    bundle=src-tauri/target/universal-apple-darwin/release/bundle
+    bundle=target-release/universal-apple-darwin/release/bundle
     zip="$bundle/macos/Floppy_${version}_universal.app.zip"
     [[ -f "$zip" ]] || { echo "No $zip. Build it with scripts/build-release.sh --bundles app." >&2; exit 1; }
     app="$bundle/macos/Floppy.app"

@@ -20,7 +20,7 @@
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-OUT=${1:-"$ROOT/src-tauri/target/release/bundle/source"}
+OUT=${1:-"$ROOT/target-release/release/bundle/source"}
 mkdir -p "$OUT"
 
 # pin <fetch script> <variable>: the variable's value, with $VERSION and

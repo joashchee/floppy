@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-ssr/
+# Release builds (scripts/build-release.sh)
+/target-release/
 *.local
 # Private context about closed-source sister apps (see CLAUDE.md).
 CLAUDE.local.md

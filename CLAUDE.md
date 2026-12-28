@@ -584,7 +584,7 @@ gitignored `CLAUDE.local.md`, never in committed files.
   only** (`scripts/build-release.sh --bundles app`): build the DMG only
   when asked for it (all ansiapps apps). On macOS it builds
   **universal** (`--target universal-apple-darwin`, so the bundle is
-  under `src-tauri/target/universal-apple-darwin/release/bundle/`; every
+  under `target-release/universal-apple-darwin/release/bundle/`; every
   emulator is universal too, FS-UAE by `fetch-fs-uae.sh` merging its
   two builds with `lipo`), finds the Developer ID in the keychain by
   itself (or `FLOPPY_SIGN_IDENTITY`), checks the notarytool profile
@@ -602,6 +602,11 @@ gitignored `CLAUDE.local.md`, never in committed files.
   the old one, so the installed app is always the latest release build.
   Outside the sandbox only: `~/Applications` isn't writable in it, and
   signing needs the keychain.
+  Release builds go to the gitignored `target-release/`, whatever Cargo's
+  own `target-dir` setting says (CI keeps `src-tauri/target`, where its
+  workflows look). The script deletes the last build's bundles first and
+  fails when the binary or app is missing or the app isn't
+  `tauri.conf.json`'s version. `build-windows.ps1` doesn't do this yet.
 - **macOS signing (`scripts/sign-macos.sh`)**, run by
   `build-release.sh`: it always restores the symlinks Tauri's resource
   copy flattens (every symlink under `src-tauri/resources/`, today
